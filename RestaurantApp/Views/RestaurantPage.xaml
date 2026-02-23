@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RestaurantApp.Views.RestaurantPage"
+             Title="{Binding Title}">
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="20" Spacing="12">
+
+                <Entry Placeholder="Naam"
+                       Text="{Binding Name}" />
+
+                <Entry Placeholder="Adres zoeken..."
+                       Text="{Binding AddressSearchText}" />
+
+                <Entry Placeholder="Stad zoeken..."
+                       Text="{Binding CitySearchText}" />
+
+                <Button Text="Opslaan"
+                        Command="{Binding AddCommand}" />
+
+                <CollectionView ItemsSource="{Binding Restaurants}"
+                                Margin="0,20,0,0">
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border Padding="10" Margin="5">
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding Name}"
+                                           FontAttributes="Bold"/>
+                                    <Label Text="{Binding Address}" />
+                                    <Label Text="{Binding City}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+
+                </CollectionView>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <CollectionView ItemsSource="{Binding AddressResults}"
+                        SelectedItem="{Binding SelectedAddress}"
+                        IsVisible="{Binding IsAddressDropdownVisible}"
+                        SelectionMode="Single"
+                        Margin="20,110,20,0"
+                        HeightRequest="200"
+                        BackgroundColor="White"
+                        VerticalOptions="Start"
+                        ZIndex="10">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="15">
+                        <Label Text="{Binding DisplayName}"
+                               FontSize="14" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <CollectionView ItemsSource="{Binding CityResults}"
+                        SelectedItem="{Binding SelectedCity}"
+                        IsVisible="{Binding IsCityDropdownVisible}"
+                        SelectionMode="Single"
+                        Margin="20,170,20,0"
+                        HeightRequest="200"
+                        BackgroundColor="White"
+                        VerticalOptions="Start"
+                        ZIndex="11">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="15">
+                        <Label Text="{Binding ShortName}"
+                               FontSize="14" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>
